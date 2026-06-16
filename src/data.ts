@@ -76,7 +76,7 @@ export const editorialQuotes = {
   heroItalicTitle: 'always.',
   pullQuote: '"Beauty isn\'t something we create; it\'s something we notice when we finally slow down."',
   biography: 'I am a curator of moments and a storyteller of the subtle. Based in the quiet corners of the world, I specialize in editorial photography and brand narratives that breathe. My work is a love letter to artisanal craftsmanship and the romantic minimalism of everyday life.',
-  secondaryBio: 'Through AURA, I help slow-growth brands find their visual soul, blending modern digital precision with the tactile warmth of high-end print aesthetics.'
+  secondaryBio: 'Through Art, I help slow-growth brands find their visual soul, blending modern digital precision with the tactile warmth of high-end print aesthetics.'
 };
 
 export const botanicalFlowers: BotanicalFlower[] = [
