@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-dark: #121414;
+  --bg-card: #1e2020;
+  --text-white: #e6e2dc;
+  --primary-gold: #c9897a;
+  --rose-gold: #e2bfb6;
+}
+
+:root.light {
+  --bg-dark: #faf7f2;
+  --bg-card: #ffffff;
+  --text-white: #242220;
+  --primary-gold: #b25845;
+  --rose-gold: #6f5953;
+}
+
+@theme {
+  --font-serif: "EB Garamond", serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-accent: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-bg-dark: var(--bg-dark);
+  --color-bg-card: var(--bg-card);
+  --color-text-white: var(--text-white);
+  --color-primary-gold: var(--primary-gold);
+  --color-rose-gold: var(--rose-gold);
+  --color-sage: #bfcab1;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+    transition: background-color 600ms cubic-bezier(0.4, 0, 0.2, 1), color 600ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Custom glow transitions matching Sophisticated Dark */
+  .flower-glow {
+    filter: drop-shadow(0 0 15px rgba(201, 137, 122, 0.6));
+  }
+
+  /* Custom text selection color - Terracotta / White selection override */
+  ::selection {
+    background-color: var(--primary-gold);
+    color: var(--bg-dark);
+  }
+  
+  ::-moz-selection {
+    background-color: var(--primary-gold);
+    color: var(--bg-dark);
+  }
+}
+
+/* Elegant film-grain animation of the dark garden */
+.grain-overlay {
+  background-image: radial-gradient(rgba(201, 137, 122, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
