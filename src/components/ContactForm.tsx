@@ -16,8 +16,10 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const services = ['Brand Photography', 'Creative Direction', 'Editorial Production', 'Styling Consultation'];
+  const apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:3001').replace(/\/$/, '');
 
   const validateForm = (): boolean => {
     const tempErrors: FormErrors = {};
@@ -52,17 +54,38 @@ export default function ContactForm() {
     return isValid;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
 
+    setSubmitError(null);
     setIsSubmitting(true);
 
-    // Simulate luxury slow living delivery delay
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch(`${apiUrl}/api/send-email`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          service: selectedService,
+          message,
+        }),
+      });
+
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(payload?.error || 'Unable to send your message.');
+      }
+
       setShowSuccess(true);
-    }, 1500);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Unable to send your message.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetForm = () => {
@@ -200,6 +223,11 @@ export default function ContactForm() {
               </>
             )}
           </motion.button>
+          {submitError && (
+            <p className="mt-3 text-[11px] text-primary-gold italic flex items-center gap-1.5 font-serif">
+              <AlertCircle size={13} /> {submitError}
+            </p>
+          )}
         </div>
       </form>
 

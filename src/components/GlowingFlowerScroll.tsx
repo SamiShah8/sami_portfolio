@@ -94,7 +94,6 @@ export default function GlowingFlowerScroll() {
       {/* Persistent Circular "Scroll-to-Bloom Orchid/Lotus Indicator" */}
       <motion.div
          id="scroll-flower-accent"
-         fixed="true"
          className="fixed bottom-8 right-8 z-50 flex flex-col items-center justify-center p-3 rounded-full bg-bg-dark/95 border border-primary-gold/30 backdrop-blur-md cursor-pointer group shadow-2xl"
          whileHover={{ scale: 1.05, borderColor: 'var(--primary-gold)' }}
          initial={{ opacity: 0, scale: 0.7 }}
