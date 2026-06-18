@@ -19,7 +19,9 @@ export default function ContactForm() {
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const services = ['Brand Photography', 'Creative Direction', 'Editorial Production', 'Styling Consultation'];
-  const apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:3001').replace(/\/$/, '');
+  const apiUrl = import.meta.env.DEV
+    ? (import.meta.env.VITE_API_URL || 'http://localhost:3001').replace(/\/$/, '')
+    : '';
 
   const validateForm = (): boolean => {
     const tempErrors: FormErrors = {};
